@@ -1,11 +1,19 @@
 // UCLA communities shown on the Life page, grouped by category, then organization.
 // Order here doesn't matter: roles and organizations are sorted by `start`, newest first.
+export interface Photo {
+  src: string; // file in public/
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
 export interface Role {
   title: string;
   dates: string;
   start: string; // YYYY-MM, used only for sorting
   bullets?: string[];
   link?: { href: string; label: string };
+  photos?: Photo[]; // shown as a slideshow; the card goes full width
 }
 export interface Org {
   name: string;
@@ -104,9 +112,14 @@ const data: Category[] = [
         roles: [
           { title: 'Workshop Facilitator', dates: 'March to May 2026', start: '2026-03' },
           {
-            title: 'Professional Outreach Coordinator', dates: 'February to May 2025', start: '2025-02',
-            // TODO(Chris): confirm this is the role where I ran the alumni dinner
+            title: 'Professional Outreach Coordinator', dates: 'February to May 2026', start: '2026-02',
             link: { href: '/projects/rotation-optimizer', label: 'The alumni dinner that became the Rotation optimizer project' },
+            photos: [
+              { src: '/photos/stew/group.webp', width: 1500, height: 1000, caption: 'Everyone at the STEW alumni dinner', alt: 'Large group of students and alumni posing in front of a screen reading Welcome to the 15th Annual STEW in the Clouds' },
+              { src: '/photos/stew/alumni-panel.webp', width: 1500, height: 1000, caption: 'The alumni panel', alt: 'Alumni and coordinators standing in a row in front of a STEW Alumni Panel slide' },
+              { src: '/photos/stew/hosts-and-coordinators.webp', width: 1500, height: 1000, caption: 'Alumni with their portraits and gift bags', alt: 'Alumni holding up printed portraits and gift bags, with two coordinators kneeling in front holding up their phones' },
+              { src: '/photos/stew/coordinators.webp', width: 1000, height: 1500, caption: 'Coordinator photo shoot', alt: 'Two people posing on a parking structure rooftop at night' },
+            ],
           },
           { title: 'Tour Coordinator', dates: 'March to May 2025', start: '2025-03' },
           { title: 'Tour Facilitator', dates: 'March to May 2025', start: '2025-03' },

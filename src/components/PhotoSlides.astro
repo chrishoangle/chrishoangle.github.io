@@ -1,0 +1,76 @@
+---
+// A slideshow that advances on its own. Visitors can swipe, use the buttons, or pause it.
+// It starts paused for visitors who ask their device for reduced motion.
+import type { Photo } from '../data/community';
+interface Props { photos: Photo[]; label: string }
+const { photos, label } = Astro.props;
+const btn = 'min-h-[36px] rounded-md border border-line dark:border-line-d px-3 text-sm hover:bg-panel-2 dark:hover:bg-panel-2-d';
+---
+<div class="photo-slides mt-3" role="group" aria-roledescription="carousel" aria-label={label}>
+  <ul tabindex="0" aria-label={`${label}, scrollable`} class="slides-track m-0 flex list-none snap-x snap-mandatory overflow-x-auto rounded-md p-0">
+    {photos.map((p) => (
+      <li class="w-full shrink-0 snap-center">
+        <figure class="m-0">
+          <div class="relative aspect-[3/2] overflow-hidden bg-panel-2 dark:bg-panel-2-d">
+            {p.height > p.width && (
+              <img src={p.src} alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+            )}
+            <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" class="relative h-full w-full object-contain" />
+          </div>
+          <figcaption class="mt-2 text-sm text-muted dark:text-muted-d">{p.caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  <div class="slides-controls mt-2 flex items-center gap-2" hidden>
+    <button type="button" data-step="-1" aria-label="Previous photo" class={btn}>←</button>
+    <button type="button" data-step="1" aria-label="Next photo" class={btn}>→</button>
+    <button type="button" data-toggle class={btn}>Pause</button>
+    <span class="slides-count ml-auto text-[13px] text-muted dark:text-muted-d">1 of {photos.length}</span>
+  </div>
+</div>
+
+<style>
+  .slides-track { scrollbar-width: none; }
+  .slides-track::-webkit-scrollbar { display: none; }
+  .slides-controls[hidden] { display: none; }
+</style>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.photo-slides').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.slides-track')!;
+    const controls = root.querySelector<HTMLElement>('.slides-controls')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const count = root.querySelector<HTMLElement>('.slides-count')!;
+    const total = track.children.length;
+    let playing = !reduced;
+    let visible = false;
+    let hovered = false;
+    controls.hidden = false;
+
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) =>
+      track.scrollTo({ left: ((i + total) % total) * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+    const setPlaying = (on: boolean) => {
+      playing = on;
+      toggle.textContent = on ? 'Pause' : 'Play';
+    };
+    setPlaying(playing);
+
+    track.addEventListener('scroll', () => { count.textContent = `${index() + 1} of ${total}`; }, { passive: true });
+    // Once a visitor takes over, stop moving photos out from under them.
+    track.addEventListener('pointerdown', () => setPlaying(false));
+    track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) setPlaying(false); }, { passive: true });
+    track.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow')) setPlaying(false); });
+    track.addEventListener('mouseenter', () => { hovered = true; });
+    track.addEventListener('mouseleave', () => { hovered = false; });
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => { setPlaying(false); go(index() + Number(b.dataset.step)); }));
+    toggle.addEventListener('click', () => setPlaying(!playing));
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.5 }).observe(track);
+    setInterval(() => { if (playing && visible && !hovered && !document.hidden) go(index() + 1); }, 4500);
+  });
+</script>
