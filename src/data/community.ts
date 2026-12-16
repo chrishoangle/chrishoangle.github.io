@@ -156,7 +156,6 @@ const data: Category[] = [
             ],
           },
           { title: 'Tour Coordinator', dates: 'March to May 2025', start: '2025-03' },
-          { title: 'Tour Facilitator', dates: 'March to May 2025', start: '2025-03' },
         ],
       },
       {
