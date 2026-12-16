@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { records, blurb } from '../data/music';
+
+const tiers = [
+  { key: 'repeat', label: 'On repeat' },
+  { key: 'alltime', label: 'All-time favorites' },
+  { key: 'live', label: 'Seen live' },
+] as const;
+
+// A stable color per record, so every tile has its own look without needing cover art.
+function hue(s: string) {
+  let h = 0;
+  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return h;
+}
+---
+<Base title="Music" description="What I'm listening to.">
+  <h1 class="m-0 text-3xl font-bold">Music</h1>
+  <p class="mt-2 mb-0 text-muted dark:text-muted-d">{blurb}</p>
+
+  {records.length === 0 && <p class="mt-8 mb-0">This list is coming soon.</p>}
+
+  {tiers.map((t) => {
+    const list = records.filter((r) => r.tier === t.key);
+    return list.length > 0 && (
+      <section class="mt-10">
+        <h2 class="m-0 text-xl font-semibold">{t.label}</h2>
+        <ul class="mt-4 mb-0 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-3 md:grid-cols-4">
+          {list.map((r) => {
+            const h = hue(r.title + r.artist);
+            const Tag = r.link ? 'a' : 'div';
+            return (
+              <li>
+                <Tag href={r.link} class="group block no-underline text-ink dark:text-ink-d">
+                  <div class="aspect-square rounded-lg transition-transform duration-150 group-hover:-translate-y-0.5"
+                    style={`background: linear-gradient(135deg, hsl(${h} 55% 60%), hsl(${(h + 60) % 360} 55% 38%));`}></div>
+                  <p class="mt-2 mb-0 text-sm font-semibold leading-snug">{r.title}</p>
+                  <p class="m-0 text-sm text-muted dark:text-muted-d">{r.artist}{r.year ? ` · ${r.year}` : ''}</p>
+                  {r.note && <p class="mt-1 mb-0 text-xs text-muted dark:text-muted-d">{r.note}</p>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  })}
+</Base>

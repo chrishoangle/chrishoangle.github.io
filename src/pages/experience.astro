@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import ExperienceCard from '../components/ExperienceCard.astro';
+import { jobs, education, skills } from '../data/experience';
+---
+<Base title="Experience" description="Internships, research, education, and skills.">
+  <h1 class="m-0 text-3xl font-bold">Experience</h1>
+  <div class="mt-8 space-y-10">
+    {jobs.map((j) => <ExperienceCard job={j} detailed />)}
+  </div>
+  <h2 class="mt-14 mb-0 text-xl font-semibold">Education</h2>
+  <ul class="mt-4 mb-0 list-none space-y-4 p-0">
+    {education.map((e) => (
+      <li>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4"><p class="m-0 font-semibold">{e.school}</p><p class="m-0 text-sm text-muted dark:text-muted-d">{e.dates}</p></div>
+        <p class="m-0 text-[15px]">{e.degree}</p>
+      </li>
+    ))}
+  </ul>
+  <h2 class="mt-14 mb-0 text-xl font-semibold">Skills</h2>
+  <dl class="mt-4 mb-0 space-y-2 text-[15px]">
+    {skills.map((s) => (<div class="sm:flex sm:gap-3"><dt class="font-semibold sm:w-28 sm:shrink-0">{s.group}</dt><dd class="m-0 text-muted dark:text-muted-d">{s.items}</dd></div>))}
+  </dl>
+</Base>

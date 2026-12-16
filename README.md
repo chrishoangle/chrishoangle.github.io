@@ -1,8 +1,25 @@
-### Christopher Le <img align="right" width="280" height="220" src="/assets/IMG/tire.png">
+# chrishoangle.github.io
 
-here's a link to my [report](/project.md)!
+Personal site of Christopher Le. Built with [Astro](https://astro.build) and Tailwind CSS, deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
-here's the code for my [project](https://colab.research.google.com/drive/1wM4U-xLECPS6ULgK58CNmE2jfXC0lRLQ?usp=sharing)!
+## Run it locally
 
-here's the link to my [dataset](https://arb.ca.gov/emfac/emissions-inventory/1b32bca8f06b13b684e12b35215ec2cf000c5db2)!
+```bash
+npm install
+npm run dev        # http://localhost:4321
+```
 
+## Where things live
+
+| What | File |
+| --- | --- |
+| Homepage | `src/pages/index.astro` |
+| Case studies (one Markdown file each) | `src/content/projects/*.md` |
+| Jobs, education, skills | `src/data/experience.ts` |
+| Name, links, headshot | `src/data/site.ts` |
+| Travel globe places | `src/data/travel.ts` |
+| Music page records | `src/data/music.ts` |
+| Resume PDF | `public/Christopher_Le_Resume.pdf` |
+| Colors and fonts | `src/styles/global.css` |
+
+To add a project, copy any file in `src/content/projects/`, change the frontmatter, and set `featured: true` to show it on the homepage.

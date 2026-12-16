@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ExperienceCard from '../components/ExperienceCard.astro';
+import { jobs } from '../data/experience';
+import { site } from '../data/site';
+
+const featured = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <!-- Intro -->
+  <section aria-label="About me" class="flex flex-col-reverse gap-6 sm:flex-row sm:items-start">
+    <div class="flex-1">
+      <h1 class="m-0 text-3xl sm:text-4xl font-bold tracking-tight">Hi, I'm Chris.</h1>
+      <p class="mt-1 mb-0 text-lg text-muted dark:text-muted-d">{site.role}</p>
+      <div class="mt-5 space-y-4 text-[17px]">
+        <p>
+          I just graduated from UCLA with degrees in physics, applied math, and statistics &amp; data science,
+          and I'm working on an M.S. in Analytics at Georgia Tech part-time.
+        </p>
+        <p>
+          Most recently I built the data pipeline at Cadence Group, an AI legal-tech startup: 11 scheduled jobs
+          moving 968K+ rows a day into BigQuery, with 29 automated checks before anything reaches a report.
+          Before that, I tested space network routing at NASA JPL.
+        </p>
+        <p>
+          The thread through all of it: I build data pipelines, and I check whether the numbers they produce can be trusted.
+        </p>
+        <p>
+          I'm looking for new-grad data engineering and analytics roles. I'm based in Orlando, available now, and open to relocating.
+          Outside work, I'm usually <a href="/travel">traveling</a> or at a small <a href="/music">indie show</a>.
+        </p>
+      </div>
+      <p class="mt-6 mb-0 flex flex-wrap gap-2 text-sm">
+        <a href={`mailto:${site.email}`} class="no-underline rounded-md bg-ink dark:bg-ink-d px-3.5 py-2 font-medium text-paper dark:text-paper-d hover:opacity-90">Email me</a>
+        {site.links.map((l) => (
+          <a href={l.href} class="no-underline rounded-md border border-line dark:border-line-d px-3.5 py-2 font-medium text-ink dark:text-ink-d hover:bg-panel-2 dark:hover:bg-panel-2-d">{l.label}</a>
+        ))}
+      </p>
+    </div>
+    {site.photo ? (
+      <img src={site.photo} alt="Christopher Le" width="160" height="160" class="h-32 w-32 sm:h-40 sm:w-40 shrink-0 rounded-full object-cover" />
+    ) : (
+      <div class="hidden sm:flex h-32 w-32 sm:h-40 sm:w-40 shrink-0 items-center justify-center rounded-full bg-panel-2 dark:bg-panel-2-d text-3xl font-semibold text-muted dark:text-muted-d" aria-hidden="true">CL</div>
+    )}
+  </section>
+
+  <!-- Experience -->
+  <section aria-labelledby="exp-h" class="mt-16">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="exp-h" class="m-0 text-2xl font-semibold">Experience</h2>
+      <a href="/experience" class="text-sm">Full details</a>
+    </div>
+    <div class="mt-6 space-y-6">
+      {jobs.map((j) => <ExperienceCard job={j} />)}
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section aria-labelledby="proj-h" class="mt-16">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="proj-h" class="m-0 text-2xl font-semibold">Projects</h2>
+      <a href="/projects" class="text-sm">All projects</a>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {featured.map((p) => (
+        <ProjectCard id={p.id} title={p.data.title} context={p.data.context} summary={p.data.summary} repo={p.data.repo} site={p.data.site} />
+      ))}
+    </div>
+  </section>
+</Base>

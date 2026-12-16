@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #fbfaf7;
+  --color-panel: #ffffff;
+  --color-panel-2: #f3f2ee;
+  --color-ink: #16181d;
+  --color-muted: #5b616b;
+  --color-line: #e3e1db;
+  --color-accent: #1f5fbf;
+
+  --color-paper-d: #111317;
+  --color-panel-d: #181b21;
+  --color-panel-2-d: #20242b;
+  --color-ink-d: #eceef1;
+  --color-muted-d: #a2a9b4;
+  --color-line-d: #2c313a;
+  --color-accent-d: #8ab4ff;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased dark:bg-paper-d dark:text-ink-d;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  a { @apply text-accent underline decoration-1 underline-offset-2 hover:decoration-2 dark:text-accent-d; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+}
+
+/* Long-form text on project pages */
+.prose-case h2 { @apply text-xl font-semibold mt-10 mb-3; }
+.prose-case p { @apply my-3; }
+.prose-case ul { @apply my-3 list-disc pl-5 space-y-1.5; }
+.prose-case ol { @apply my-3 list-decimal pl-5 space-y-1.5; }
+.prose-case strong { @apply font-semibold; }
+.prose-case code { @apply text-[0.9em] bg-panel-2 dark:bg-panel-2-d px-1 py-0.5 rounded; }
+.prose-case table { @apply w-full my-4 text-sm border-collapse; }
+.prose-case th { @apply text-left font-semibold text-muted dark:text-muted-d border-b border-line dark:border-line-d py-2 pr-3; }
+.prose-case td { @apply border-b border-line dark:border-line-d py-2 pr-3 align-top; }
+.prose-case blockquote { @apply border-l-2 border-line dark:border-line-d pl-4 my-4 text-muted dark:text-muted-d; }

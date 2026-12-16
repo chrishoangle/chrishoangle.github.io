@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Christopher Le, data engineer and analyst. UCLA 2026, NASA JPL, Cadence Group.',
+} = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/experience', label: 'Experience' },
+  { href: '/about', label: 'About' },
+  { href: '/travel', label: 'Travel' },
+  { href: '/music', label: 'Music' },
+  { href: '/resume', label: 'Resume' },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Light by default; dark only if the visitor turned it on. -->
+    <script is:inline>
+      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">Skip to content</a>
+    <div class="mx-auto max-w-3xl px-5 sm:px-6">
+      <header class="pt-8 pb-6">
+        <div class="flex items-center justify-between gap-4">
+          <a href="/" class="text-lg font-semibold no-underline text-ink dark:text-ink-d">{site.name}</a>
+          <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode"
+            class="min-h-[36px] rounded-md px-2.5 text-sm text-muted dark:text-muted-d hover:bg-panel-2 dark:hover:bg-panel-2-d">
+            <span class="dark:hidden">Dark mode</span><span class="hidden dark:inline">Light mode</span>
+          </button>
+        </div>
+        <nav aria-label="Main" class="mt-4 -mx-2 flex flex-wrap gap-1 text-[15px]">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}
+              class:list={[
+                'no-underline rounded-md px-2 py-1.5',
+                isActive(n.href)
+                  ? 'bg-panel-2 dark:bg-panel-2-d text-ink dark:text-ink-d font-medium'
+                  : 'text-muted dark:text-muted-d hover:text-ink dark:hover:text-ink-d hover:bg-panel-2 dark:hover:bg-panel-2-d',
+              ]}>{n.label}</a>
+          ))}
+        </nav>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="mt-20 border-t border-line dark:border-line-d py-8 text-sm text-muted dark:text-muted-d">
+        <p class="m-0">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          {site.links.map((l) => (<><span aria-hidden="true"> · </span><a href={l.href}>{l.label}</a></>))}
+        </p>
+        <p class="mt-2 mb-0">© {year} {site.name}</p>
+      </footer>
+    </div>
+
+    <script is:inline>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

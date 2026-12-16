@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, prev: all[i - 1], next: all[i + 1] } }));
+}
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary}>
+  <article>
+    <p class="m-0 text-sm"><a href="/projects">← All projects</a></p>
+    <p class="mt-6 mb-0 text-sm text-muted dark:text-muted-d">{d.context} · {d.dates}</p>
+    <h1 class="mt-1 mb-2 text-3xl sm:text-4xl font-bold tracking-tight">{d.title}</h1>
+    <p class="m-0 text-lg text-muted dark:text-muted-d">{d.subtitle}</p>
+    {(d.repo || d.site) && (
+      <p class="mt-4 mb-0 flex flex-wrap gap-2 text-sm">
+        {d.repo && <a href={d.repo} class="no-underline rounded-md border border-line dark:border-line-d px-3 py-1.5 font-medium text-ink dark:text-ink-d hover:bg-panel-2 dark:hover:bg-panel-2-d">Code on GitHub</a>}
+        {d.site && <a href={d.site} class="no-underline rounded-md border border-line dark:border-line-d px-3 py-1.5 font-medium text-ink dark:text-ink-d hover:bg-panel-2 dark:hover:bg-panel-2-d">Live site</a>}
+      </p>
+    )}
+    {d.metrics.length > 0 && (
+      <ul class="mt-8 grid list-none gap-3 p-0 sm:grid-cols-3">
+        {d.metrics.map((m) => (
+          <li class="rounded-lg bg-panel-2 dark:bg-panel-2-d p-4">
+            <p class="m-0 text-xl font-bold">{m.value}</p>
+            <p class="mt-1 mb-0 text-sm text-muted dark:text-muted-d">{m.label}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p class="mt-4 mb-0 text-sm text-muted dark:text-muted-d">Tools: {d.stack.join(', ')}</p>
+    {d.note && <p class="mt-1 mb-0 text-sm italic text-muted dark:text-muted-d">{d.note}</p>}
+    <div class="prose-case mt-6 text-[17px]"><Content /></div>
+    <nav aria-label="More projects" class="mt-14 grid gap-3 border-t border-line dark:border-line-d pt-6 text-sm sm:grid-cols-2">
+      <div>{prev && <a href={`/projects/${prev.id}`}>← {prev.data.title}</a>}</div>
+      <div class="sm:text-right">{next && <a href={`/projects/${next.id}`}>{next.data.title} →</a>}</div>
+    </nav>
+  </article>
+</Base>

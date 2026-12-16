@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Resume" description="Christopher Le's resume.">
+  <h1 class="m-0 text-3xl font-bold">Resume</h1>
+  <p class="mt-2 mb-0 text-muted dark:text-muted-d">Last updated December 2026.</p>
+  <p class="mt-4 mb-0 flex flex-wrap gap-2 text-sm">
+    <a href="/Christopher_Le_Resume.pdf" download class="no-underline rounded-md bg-ink dark:bg-ink-d px-3.5 py-2 font-medium text-paper dark:text-paper-d">Download PDF</a>
+    <a href="/Christopher_Le_Resume.pdf" class="no-underline rounded-md border border-line dark:border-line-d px-3.5 py-2 font-medium text-ink dark:text-ink-d">Open in a new tab</a>
+  </p>
+  <object data="/Christopher_Le_Resume.pdf" type="application/pdf" class="mt-6 h-[80vh] w-full rounded-lg border border-line dark:border-line-d" aria-label="Resume PDF">
+    <p class="p-4">Your browser can't show the PDF here. <a href="/Christopher_Le_Resume.pdf">Download it instead.</a></p>
+  </object>
+</Base>
