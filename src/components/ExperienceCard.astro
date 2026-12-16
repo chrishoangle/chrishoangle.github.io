@@ -1,5 +1,6 @@
 ---
 import type { Job } from '../data/experience';
+import PhotoSlides from './PhotoSlides.astro';
 interface Props { job: Job; detailed?: boolean }
 const { job, detailed = false } = Astro.props;
 const initials = job.company.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
@@ -22,5 +23,6 @@ const initials = job.company.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).sli
       <p class="mt-1 mb-0 text-[15px] text-muted dark:text-muted-d">{job.outcome}</p>
     )}
     {job.link && <p class="mt-2 mb-0 text-sm"><a href={job.link.href}>{job.link.label}</a></p>}
+    {detailed && job.photos && <PhotoSlides photos={job.photos} label={`${job.company} photos`} />}
   </div>
 </article>

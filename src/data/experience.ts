@@ -1,3 +1,5 @@
+import type { Photo } from './community';
+
 export interface Job {
   company: string;
   role: string;
@@ -8,6 +10,7 @@ export interface Job {
   stack?: string[];
   link?: { href: string; label: string };
   highlight?: boolean;
+  photos?: Photo[]; // slideshow, shown on the Experience page only
 }
 
 export const jobs: Job[] = [
@@ -67,6 +70,11 @@ export const jobs: Job[] = [
       'Validated MATLAB actuator models against measured 8 to 12% strain and 2.3% hysteresis; presented at the 2025 APS March Meeting, with a manuscript under peer review.',
       'Measured 3D surface deflection of translucent soft actuators for solar sail systems in a NASA-funded project, using laser displacement sensors and opaque markers where lidar scanning failed.',
       'Supported 18 device demonstrations involving titanium exfoliation on silicon substrates for 2D materials research.',
+    ],
+    photos: [
+      { src: '/photos/space-lab/aps-poster.webp', width: 1600, height: 1177, caption: 'Presenting our poster at the 2025 APS March Meeting', alt: 'Christopher Le in a suit standing beside a research poster titled Temporal 3D Mapping of Deforming Translucent Surfaces' },
+      { src: '/photos/space-lab/xy-stage.webp', width: 1600, height: 899, caption: 'XY stage and laser scanner: assembled cage and 3D-printed laser brackets', alt: 'Slide showing a 600 by 600 by 400 aluminum-frame cage on a lab bench and two orange 3D-printed brackets. Text: assembled cage; designed and printed 3 versions of brackets for laser' },
+      { src: '/photos/space-lab/power-controller.webp', width: 1600, height: 897, caption: 'Power controller: output terminals, printed base board, soldered sockets and resistors', alt: 'Slide showing an enclosure with two circuit boards on orange 3D-printed base boards and a row of ten red and black output terminals. Text: added output terminals; redesigned and printed base board; soldered sockets and resistors' },
     ],
   },
 ];
