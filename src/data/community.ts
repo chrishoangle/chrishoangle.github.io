@@ -138,6 +138,14 @@ const data: Category[] = [
             ],
           },
           {
+            title: 'Tour Facilitator', dates: 'March to May 2026', start: '2026-03',
+            photos: [
+              { src: '/photos/stew/tour-team.webp', width: 1500, height: 1000, caption: 'Tour facilitators', alt: 'Fifteen people in navy and dark blue posing together on a rooftop parking structure at night' },
+              { src: '/photos/stew/tour-trio.webp', width: 1500, height: 1000, caption: 'Three of us in navy', alt: 'Three people in navy shirts smiling with arms around each other on a rooftop at night' },
+              { src: '/photos/stew/tour-portrait.webp', width: 1000, height: 1500, caption: 'Tour facilitator portrait', alt: 'Portrait of a person in a navy Alaska sweatshirt on a rooftop parking structure at night' },
+            ],
+          },
+          {
             title: 'Professional Outreach Coordinator', dates: 'February to May 2026', start: '2026-02',
             link: { href: '/projects/rotation-optimizer', label: 'The alumni dinner that became the Rotation optimizer project' },
             photos: [
