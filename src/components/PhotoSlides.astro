@@ -12,7 +12,7 @@ const btn = 'min-h-[36px] rounded-md border border-line dark:border-line-d px-3 
       <li class="w-full shrink-0 snap-center">
         <figure class="m-0">
           <div class="relative aspect-[3/2] overflow-hidden bg-panel-2 dark:bg-panel-2-d">
-            {p.height > p.width && (
+            {p.width / p.height < 1.45 && (
               <img src={p.src} alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
             )}
             <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" class="relative h-full w-full object-contain" />

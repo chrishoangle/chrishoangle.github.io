@@ -34,7 +34,25 @@ const data: Category[] = [
         name: 'Taiwanese Culture Night',
         blurb: '', // TODO(Chris): one line on what this is
         roles: [
-          { title: 'Main Actor', dates: 'October 2025 to April 2026', start: '2025-10' },
+          {
+            title: 'Main Actor', dates: 'October 2025 to April 2026', start: '2025-10',
+            photos: [
+              { src: '/photos/tcn/curtain-call.webp', width: 1500, height: 1072, caption: 'Curtain call', alt: 'Cast and crew clapping on stage at the end of the show, several wearing blue Class of 2026 sashes' },
+              { src: '/photos/tcn/after-the-show.webp', width: 1500, height: 1135, caption: 'With friends and family after the show', alt: 'Large group on the steps outside the theater at night around a person in a 2026 sash holding bouquets of flowers' },
+              { src: '/photos/tcn/alone-on-bench.webp', width: 768, height: 510, caption: 'Alone under the lamppost', alt: 'An actor sitting alone on a bench with head in hands under a lamppost against a blue and purple backdrop' },
+              { src: '/photos/tcn/friends-on-stage.webp', width: 1500, height: 1002, caption: 'Three friends mid-scene', alt: 'Three actors in casual clothes standing in front of a blue-lit backdrop' },
+              { src: '/photos/tcn/red-table.webp', width: 1500, height: 1002, caption: 'A tense talk over the red table', alt: 'An actor in a gray hoodie facing an actor in a red sweater and scarf across a red-covered table' },
+              { src: '/photos/tcn/classroom.webp', width: 1500, height: 1002, caption: 'In class', alt: 'Two actors in blue school uniform shirts sitting at a desk while an actor in a white shirt looks on' },
+              { src: '/photos/tcn/noodles.webp', width: 1500, height: 1002, caption: 'Giant noodles', alt: 'Two actors using oversized chopsticks to lift giant prop noodles from black bowls' },
+              { src: '/photos/tcn/cafe.webp', width: 1500, height: 1002, caption: 'Meeting at the cafe', alt: 'An actor with a backpack shaking hands with an actor in a red apron beside a cafe sign' },
+              { src: '/photos/tcn/food-stall.webp', width: 1500, height: 1002, caption: 'At the food stall', alt: 'Three actors talking under a red banner with Chinese characters for tofu and noodles' },
+              { src: '/photos/tcn/bench-lamppost.webp', width: 1500, height: 1002, caption: 'On the bench under the lamppost', alt: 'Two actors in school uniforms sitting on a bench by a lamppost against a purple backdrop' },
+              { src: '/photos/tcn/bench-talk.webp', width: 1500, height: 1002, caption: 'A talk on the bench', alt: 'Two actors in matching blue uniform shirts talking on a bench against a deep blue backdrop' },
+              { src: '/photos/tcn/match-day.webp', width: 1500, height: 1002, caption: 'Match day', alt: 'An actor in a graduation cap and gown holding flowers and an I Matched in Emergency Medicine at UCLA sign while two others wipe away tears' },
+              { src: '/photos/tcn/after-school.webp', width: 1500, height: 1002, caption: 'After school', alt: 'Two actors in school uniforms and backpacks standing with arms folded on a dark stage' },
+              { src: '/photos/tcn/quiet-moment.webp', width: 1500, height: 1002, caption: 'A quiet moment', alt: 'Two actors in school uniforms sitting on a bench looking down with hands clasped' },
+            ],
+          },
         ],
       },
       {
