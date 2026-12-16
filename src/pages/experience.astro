@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ExperienceCard from '../components/ExperienceCard.astro';
 import { jobs, education, skills } from '../data/experience';
 ---
-<Base title="Experience" description="Internships, research, education, and skills.">
+<Base title="Experience" description="Internships, research, education, skills, and publications.">
   <h1 class="m-0 text-3xl font-bold">Experience</h1>
   <div class="mt-8 space-y-10">
     {jobs.map((j) => <ExperienceCard job={j} detailed />)}
@@ -14,6 +14,7 @@ import { jobs, education, skills } from '../data/experience';
       <li>
         <div class="flex flex-wrap items-baseline justify-between gap-x-4"><p class="m-0 font-semibold">{e.school}</p><p class="m-0 text-sm text-muted dark:text-muted-d">{e.dates}</p></div>
         <p class="m-0 text-[15px]">{e.degree}</p>
+        {e.minors && <p class="m-0 text-[15px] text-muted dark:text-muted-d">Minors: {e.minors}</p>}
       </li>
     ))}
   </ul>
@@ -21,4 +22,10 @@ import { jobs, education, skills } from '../data/experience';
   <dl class="mt-4 mb-0 space-y-2 text-[15px]">
     {skills.map((s) => (<div class="sm:flex sm:gap-3"><dt class="font-semibold sm:w-28 sm:shrink-0">{s.group}</dt><dd class="m-0 text-muted dark:text-muted-d">{s.items}</dd></div>))}
   </dl>
+  <h2 class="mt-14 mb-0 text-xl font-semibold">Publications</h2>
+  <ul class="mt-4 mb-0 list-disc space-y-2 pl-5 text-[15px]">
+    <li>Jo, H., Shafirin, P., Le, C., Chan, C., &amp; Davoyan, A. (2025). Soft Electrothermal Meta-Actuator for Robust Multifunctional Control. <a href="https://doi.org/10.48550/arXiv.2505.21992">arXiv:2505.21992</a></li>
+    <li>Jo, H., Le, C., Trinh, H., Shih, I., &amp; Davoyan, A. (2024). Soft Electrothermal Kirigami Actuators.</li>
+    <li>Jo, H., Le, C., Trinh, H., Shih, I., &amp; Davoyan, A. (2024). Thin-Film Kirigami Actuators for Solar Sail Attitude Control.</li>
+  </ul>
 </Base>

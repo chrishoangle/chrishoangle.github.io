@@ -17,8 +17,9 @@ npm run dev        # http://localhost:4321
 | Case studies (one Markdown file each) | `src/content/projects/*.md` |
 | Jobs, education, skills | `src/data/experience.ts` |
 | Name, links, headshot | `src/data/site.ts` |
-| Travel globe places | `src/data/travel.ts` |
-| Music page records | `src/data/music.ts` |
+| Life page: UCLA communities | `src/data/community.ts` |
+| Life page: travel globe places | `src/data/travel.ts` |
+| Life page: music | `src/data/music.ts` |
 | Resume PDF | `public/Christopher_Le_Resume.pdf` |
 | Colors and fonts | `src/styles/global.css` |
 

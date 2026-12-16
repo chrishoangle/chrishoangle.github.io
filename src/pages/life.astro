@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import OrgCard from '../components/OrgCard.astro';
+import { community, totals } from '../data/community';
+import { places } from '../data/travel';
+import { records, blurb } from '../data/music';
+
+const sections = [
+  { id: 'community', label: 'Community' },
+  { id: 'travel', label: 'Travel' },
+  { id: 'music', label: 'Music' },
+];
+
+const groups = [
+  { kind: 'home', label: 'Lived or worked', dot: 'bg-ink dark:bg-ink-d' },
+  { kind: 'been', label: 'Been', dot: 'bg-accent dark:bg-accent-d' },
+  { kind: 'next', label: 'Want to go', dot: 'border-2 border-[#c2410c]' },
+] as const;
+
+const tiers = [
+  { key: 'repeat', label: 'On repeat' },
+  { key: 'alltime', label: 'All-time favorites' },
+  { key: 'live', label: 'Seen live' },
+] as const;
+
+// A stable color per record, so every tile has its own look without needing cover art.
+function hue(s: string) {
+  let h = 0;
+  for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360;
+  return h;
+}
+---
+<Base title="Life" description="Communities at UCLA, places I've traveled, and what I listen to.">
+  <h1 class="m-0 text-3xl font-bold">Life</h1>
+  <p class="mt-2 mb-0 text-muted dark:text-muted-d">The parts of me that aren't on the resume: the communities I was part of at UCLA, where I've traveled, and what I listen to.</p>
+
+  <nav aria-label="On this page" class="sticky top-0 z-10 -mx-5 mt-4 flex flex-wrap gap-2 bg-paper px-5 py-3 text-sm sm:-mx-6 sm:px-6 dark:bg-paper-d">
+    {sections.map((s) => (
+      <a href={`#${s.id}`} data-section={s.id}
+        class="section-pill rounded-full border border-line px-3.5 py-1.5 font-medium text-ink no-underline hover:bg-panel-2 aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-paper dark:border-line-d dark:text-ink-d dark:hover:bg-panel-2-d dark:aria-[current=true]:border-ink-d dark:aria-[current=true]:bg-ink-d dark:aria-[current=true]:text-paper-d">{s.label}</a>
+    ))}
+  </nav>
+
+  <section id="community" class="mt-6 scroll-mt-20">
+    <h2 class="m-0 text-2xl font-semibold">Community</h2>
+    <p class="mt-2 mb-0 text-muted dark:text-muted-d">{totals.roles} roles across {totals.orgs} organizations at UCLA, {totals.from} to {totals.to}.</p>
+    {community.map((c) => (
+      <div class="mt-8">
+        <h3 class="m-0 text-lg font-semibold">{c.name}</h3>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {c.orgs.map((o) => <OrgCard org={o} />)}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section id="travel" class="mt-16 scroll-mt-20">
+    <h2 class="m-0 text-2xl font-semibold">Travel</h2>
+    <p class="mt-2 mb-0 text-muted dark:text-muted-d">I like traveling solo and finding the local spots. Drag the globe to spin it, or click a place to fly there.</p>
+
+    <div class="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_13rem] md:items-start">
+      <div class="relative mx-auto w-full max-w-[420px]">
+        <canvas id="globe" class="block w-full aspect-square cursor-grab active:cursor-grabbing" role="img"
+          aria-label="Interactive globe showing the places listed on this page" style="touch-action: pan-y;"></canvas>
+        <p id="globe-tip" class="pointer-events-none absolute left-1/2 top-2 m-0 -translate-x-1/2 rounded-md bg-ink dark:bg-ink-d px-2 py-1 text-xs text-paper dark:text-paper-d opacity-0 transition-opacity" aria-hidden="true"></p>
+        <p class="mt-3 mb-0 text-center">
+          <button id="globe-pause" type="button" class="min-h-[36px] rounded-md border border-line dark:border-line-d px-3 text-sm hover:bg-panel-2 dark:hover:bg-panel-2-d">Pause</button>
+        </p>
+      </div>
+      <div class="text-[15px]">
+        {groups.map((g) => {
+          const list = places.filter((p) => p.kind === g.kind);
+          return list.length > 0 && (
+            <div class="mb-6">
+              <h3 class="m-0 flex items-center gap-2 text-sm font-semibold text-muted dark:text-muted-d">
+                <span class:list={['inline-block h-2.5 w-2.5 rounded-full', g.dot]} aria-hidden="true"></span>{g.label}
+              </h3>
+              <ul class="mt-2 mb-0 list-none space-y-1.5 p-0">
+                {list.map((p) => (
+                  <li>
+                    <button type="button" class="place-btn text-left font-medium underline decoration-dotted underline-offset-2 hover:decoration-solid" data-lat={p.lat} data-lon={p.lon} data-name={p.name}>{p.name}</button>
+                    <span class="text-muted dark:text-muted-d"> · {p.note ?? p.region}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="music" class="mt-16 scroll-mt-20">
+    <h2 class="m-0 text-2xl font-semibold">Music</h2>
+    <p class="mt-2 mb-0 text-muted dark:text-muted-d">{blurb}</p>
+
+    {records.length === 0 && <p class="mt-8 mb-0">This list is coming soon.</p>}
+
+    {tiers.map((t) => {
+      const list = records.filter((r) => r.tier === t.key);
+      return list.length > 0 && (
+        <section class="mt-10">
+          <h3 class="m-0 text-xl font-semibold">{t.label}</h3>
+          <ul class="mt-4 mb-0 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-3 md:grid-cols-4">
+            {list.map((r) => {
+              const h = hue(r.title + r.artist);
+              const Tag = r.link ? 'a' : 'div';
+              return (
+                <li>
+                  <Tag href={r.link} class="group block no-underline text-ink dark:text-ink-d">
+                    <div class="aspect-square rounded-lg transition-transform duration-150 group-hover:-translate-y-0.5"
+                      style={`background: linear-gradient(135deg, hsl(${h} 55% 60%), hsl(${(h + 60) % 360} 55% 38%));`}></div>
+                    <p class="mt-2 mb-0 text-sm font-semibold leading-snug">{r.title}</p>
+                    <p class="m-0 text-sm text-muted dark:text-muted-d">{r.artist}{r.year ? ` · ${r.year}` : ''}</p>
+                    {r.note && <p class="mt-1 mb-0 text-xs text-muted dark:text-muted-d">{r.note}</p>}
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      );
+    })}
+  </section>
+
+  <script is:inline id="places-data" type="application/json" set:html={JSON.stringify(places)}></script>
+  <script>
+    import { initGlobe } from '../scripts/globe';
+    initGlobe();
+  </script>
+  <script>
+    // Highlight the pill for the section in view. At the very bottom of the page that is always
+    // the last section, which can be too short to ever reach the top of the screen.
+    const pills = [...document.querySelectorAll<HTMLAnchorElement>('.section-pill')];
+    const targets = pills.map((p) => document.getElementById(p.dataset.section!)!);
+    const update = () => {
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      let current = 0;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top <= innerHeight * 0.4) current = i; });
+      if (atBottom) current = targets.length - 1;
+      pills.forEach((p, i) => (i === current ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  </script>
+</Base>

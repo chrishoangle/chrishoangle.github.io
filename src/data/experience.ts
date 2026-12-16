@@ -71,9 +71,9 @@ export const jobs: Job[] = [
   },
 ];
 
-export const education = [
+export const education: { school: string; degree: string; minors?: string; dates: string }[] = [
   { school: 'Georgia Institute of Technology', degree: 'M.S. Analytics (part-time)', dates: 'August 2026 to May 2028 (expected)' },
-  { school: 'University of California, Los Angeles', degree: 'B.S. Physics, B.S. Applied Mathematics, B.S. Statistics and Data Science', dates: 'September 2022 to June 2026' },
+  { school: 'University of California, Los Angeles', degree: 'B.S. Physics, B.S. Applied Mathematics, B.S. Statistics and Data Science', minors: 'Film, Television & Digital Media; Atmospheric & Oceanic Sciences', dates: 'September 2022 to June 2026' },
 ];
 
 export const skills = [

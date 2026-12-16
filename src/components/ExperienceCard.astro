@@ -15,7 +15,7 @@ const initials = job.company.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).sli
     </div>
     <p class="m-0 text-[15px]">{job.role} <span class="text-muted dark:text-muted-d">· {job.location}</span></p>
     {detailed ? (
-      <ul class="mt-2 mb-0 space-y-1.5 pl-5 text-[15px]">
+      <ul class="mt-2 mb-0 list-disc space-y-1.5 pl-5 text-[15px]">
         {job.bullets.map((b) => <li>{b}</li>)}
       </ul>
     ) : (

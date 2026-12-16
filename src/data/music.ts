@@ -1,4 +1,4 @@
-// The music page reads this file. Add albums or songs you love; the wall builds itself.
+// The Music section of the Life page reads this file. Add albums or songs you love; the wall builds itself.
 // tier: 'repeat' (on repeat right now), 'alltime' (all-time), 'live' (seen live)
 export interface Record {
   title: string;
