@@ -171,7 +171,15 @@ const data: Category[] = [
         name: 'High School Conference',
         blurb: '', // TODO(Chris): one line on what this is
         roles: [
-          { title: 'Tour Coordinator', dates: 'October to November 2025', start: '2025-10' },
+          {
+            title: 'Tour Coordinator', dates: 'October to November 2025', start: '2025-10',
+            photos: [
+              { src: '/photos/hsc/coordinators.webp', width: 1500, height: 1000, caption: 'HSC coordinators', alt: 'Group of about twenty coordinators, mostly in green, posing on a lawn in front of trees' },
+              { src: '/photos/hsc/piggyback.webp', width: 1500, height: 1000, caption: 'Piggyback ride', alt: 'Two people in green shirts laughing with their palms up, one riding on the back of the other in front of a hedge' },
+              { src: '/photos/hsc/tour-facilitators.webp', width: 1500, height: 1000, caption: 'Tour facilitators', alt: 'Ten tour facilitators in blue and white posing on a sunny lawn' },
+              { src: '/photos/hsc/coordinator-portrait.webp', width: 1500, height: 1000, caption: 'Tour coordinator portrait', alt: 'Portrait of a person in a green Lake Tahoe T-shirt standing in front of a hedge' },
+            ],
+          },
           { title: 'Tour Facilitator', dates: 'September to November 2024', start: '2024-09' },
           { title: 'Tour Facilitator', dates: 'September to November 2023', start: '2023-09' },
         ],
