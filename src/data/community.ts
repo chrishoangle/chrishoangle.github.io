@@ -128,7 +128,15 @@ const data: Category[] = [
         short: 'STEW',
         blurb: '', // TODO(Chris): one line on what this is
         roles: [
-          { title: 'Workshop Facilitator', dates: 'March to May 2026', start: '2026-03' },
+          {
+            title: 'Workshop Facilitator', dates: 'March to May 2026', start: '2026-03',
+            photos: [
+              { src: '/photos/stew/workshop-team.webp', width: 1500, height: 1000, caption: 'Workshop facilitators', alt: 'Thirteen people on a rooftop parking structure at night posing with their fists under their chins' },
+              { src: '/photos/stew/workshop-team-serious.webp', width: 1500, height: 1000, caption: 'The serious one', alt: 'The same group of thirteen standing and sitting with serious expressions on a rooftop at night' },
+              { src: '/photos/stew/workshop-lift.webp', width: 1500, height: 1000, caption: 'Teamwork', alt: 'Five people holding up a smiling person lying sideways across their arms' },
+              { src: '/photos/stew/workshop-portrait.webp', width: 1000, height: 1500, caption: 'Facilitator portrait', alt: 'Portrait of a person in a blue button-up shirt on a rooftop at night with lit buildings behind' },
+            ],
+          },
           {
             title: 'Professional Outreach Coordinator', dates: 'February to May 2026', start: '2026-02',
             link: { href: '/projects/rotation-optimizer', label: 'The alumni dinner that became the Rotation optimizer project' },

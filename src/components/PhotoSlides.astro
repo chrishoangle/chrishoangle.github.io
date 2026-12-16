@@ -6,7 +6,7 @@ interface Props { photos: Photo[]; label: string }
 const { photos, label } = Astro.props;
 const btn = 'min-h-[36px] rounded-md border border-line dark:border-line-d px-3 text-sm hover:bg-panel-2 dark:hover:bg-panel-2-d';
 ---
-<div class="photo-slides mt-3" role="group" aria-roledescription="carousel" aria-label={label}>
+<div class="photo-slides mt-3 [li:not(:last-child)>&]:mb-6" role="group" aria-roledescription="carousel" aria-label={label}>
   <ul tabindex="0" aria-label={`${label}, scrollable`} class="slides-track m-0 flex list-none snap-x snap-mandatory overflow-x-auto rounded-md p-0">
     {photos.map((p) => (
       <li class="w-full shrink-0 snap-center">
