@@ -162,7 +162,15 @@ const data: Category[] = [
         name: 'Student Experience Weekend',
         blurb: '', // TODO(Chris): one line on what this is
         roles: [
-          { title: 'Tour Coordinator', dates: 'February to April 2026', start: '2026-02' },
+          {
+            title: 'Tour Coordinator', dates: 'February to April 2026', start: '2026-02',
+            photos: [
+              { src: '/photos/sew/tour-team.webp', width: 1500, height: 1000, caption: 'SEW tour team', alt: 'Large group in red, maroon, purple and pink posing on a lawn in front of a hedge' },
+              { src: '/photos/sew/tour-team-hearts.webp', width: 1500, height: 1000, caption: 'The fun one', alt: 'The same group making hearts with their hands and striking silly poses on the lawn' },
+              { src: '/photos/sew/coordinators.webp', width: 1500, height: 1000, caption: 'Tour coordinators', alt: 'Three people in dark green tops standing with arms around each other on a tree-lined walkway' },
+              { src: '/photos/sew/tour-day.webp', width: 1125, height: 1500, caption: 'Tour day', alt: 'Large group in pink shirts holding rubber chickens on a sunny UCLA lawn, with brick towers behind them' },
+            ],
+          },
           { title: 'Tour Facilitator', dates: 'February to April 2025', start: '2025-02' },
         ],
       },
