@@ -38,6 +38,7 @@ const data: Category[] = [
           {
             title: 'Main Actor', dates: 'October 2025 to April 2026', start: '2025-10',
             photos: [
+              { src: '/photos/tcn/teenage-fever-poster.webp', width: 480, height: 640, caption: 'Poster for Teenage Fever, Taiwanese Culture Night 2026', alt: 'Show poster of a person in a light blue shirt looking to the side, with the title Teenage Fever in Chinese and English and the text Taiwanese Culture Night 2026, Royce Hall, April 17th' },
               { src: '/photos/tcn/curtain-call.webp', width: 1600, height: 1200, caption: 'Curtain call', alt: 'Cast and crew clapping on stage at the end of the show, several wearing blue Class of 2026 sashes' },
               { src: '/photos/tcn/after-the-show.webp', width: 1600, height: 1200, caption: 'With friends and family after the show', alt: 'Large group on the steps outside the theater at night around a person in a 2026 sash holding bouquets of flowers' },
               { src: '/photos/tcn/alone-on-bench.webp', width: 768, height: 510, caption: 'Alone under the lamppost', alt: 'An actor sitting alone on a bench with head in hands under a lamppost against a blue and purple backdrop' },
