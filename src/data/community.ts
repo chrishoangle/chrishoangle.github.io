@@ -61,7 +61,18 @@ const data: Category[] = [
         blurb: '', // TODO(Chris): one line on what this is
         roles: [
           { title: 'Backstage Facilitator', dates: 'January to April 2026', start: '2026-01' },
-          { title: 'Side Actor', dates: 'January to April 2025', start: '2025-01' },
+          {
+            title: 'Side Actor', dates: 'January to April 2025', start: '2025-01',
+            photos: [
+              { src: '/photos/ukscn/2025-sharing-food.webp', width: 1500, height: 1163, caption: 'Sharing a meal', alt: 'Four actors in dark clothes sitting barefoot on stage, laughing and passing bread to each other' },
+              { src: '/photos/ukscn/2025-confrontation.webp', width: 1500, height: 1095, caption: 'Confronted by a soldier', alt: 'Black and white stage scene of an actor in a cap, checkered scarf and ammunition vest facing four frightened actors in dark clothes' },
+              { src: '/photos/ukscn/2025-pushed-down.webp', width: 1500, height: 1218, caption: 'Forced to the ground', alt: 'Black and white stage scene of an actor in a cap and checkered scarf pushing down the head of an actor on hands and knees' },
+              { src: '/photos/ukscn/2025-guarded.webp', width: 1493, height: 1500, caption: 'Held at gunpoint', alt: 'Dim stage scene of an actor in a cap and checkered scarf holding a prop rifle over an actor sitting on the floor' },
+              { src: '/photos/ukscn/2025-cast.webp', width: 1500, height: 1103, caption: 'The cast', alt: 'Sixteen people in brown, gray and black outfits posing in three rows in front of a stone railing and trees' },
+              { src: '/photos/ukscn/2025-lineup.webp', width: 1500, height: 999, caption: 'Heads bowed', alt: 'Four actors in dark clothes standing with heads bowed between two actors in green caps and checkered scarves' },
+              { src: '/photos/ukscn/2025-four-actors.webp', width: 1500, height: 1301, caption: 'The four of us off stage', alt: 'Four actors standing arm in arm in front of a stone railing and trees on a sunny day' },
+            ],
+          },
         ],
       },
       {
