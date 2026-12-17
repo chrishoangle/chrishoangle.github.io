@@ -24,18 +24,15 @@ export function initGlobe() {
   let size = 0;
 
   const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const colors = () => {
-    const dark = document.documentElement.classList.contains('dark');
-    return {
-      ocean: dark ? css('--color-panel-2-d') : css('--color-panel-2'),
-      land: dark ? '#2b3645' : '#cfd3c8',
-      line: dark ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.07)',
-      edge: dark ? css('--color-line-d') : css('--color-line'),
-      pass: dark ? css('--color-accent-d') : css('--color-accent'),
-      warn: '#c2410c',
-      ink: dark ? css('--color-ink-d') : css('--color-ink'),
-    };
-  };
+  const colors = () => ({
+    ocean: css('--globe-ocean'),
+    land: css('--globe-land'),
+    line: css('--globe-grid'),
+    edge: css('--line'),
+    pass: css('--accent'),
+    warn: '#c2410c',
+    ink: css('--ink'),
+  });
 
   function resize() {
     const dpr = window.devicePixelRatio || 1;

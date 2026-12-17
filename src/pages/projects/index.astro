@@ -6,13 +6,13 @@ import ProjectCard from '../../components/ProjectCard.astro';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Projects" description="Projects from internships and personal work.">
-  <h1 class="m-0 text-3xl font-bold">Projects</h1>
-  <p class="mt-2 mb-0 text-muted dark:text-muted-d">Work from internships and on my own. Each write-up covers what I built, the decisions I made, and what didn't work.</p>
+  <h1 class="m-0">Projects</h1>
+  <p class="measure mt-3 mb-0 text-muted">Work from internships and on my own. Each write-up covers what I built, the decisions I made, and what didn't work.</p>
   <div class="mt-8 grid gap-4 sm:grid-cols-2">
     {all.map((p) => <ProjectCard id={p.id} title={p.data.title} context={p.data.context} summary={p.data.summary} repo={p.data.repo} site={p.data.site} />)}
   </div>
-  <h2 class="mt-14 mb-0 text-xl font-semibold">Other work</h2>
-  <ul class="mt-4 mb-0 space-y-3 pl-5 text-[15px]">
+  <h2 class="section-gap mb-0">Other work</h2>
+  <ul class="measure mt-4 mb-0 space-y-3 pl-5 text-[15px]">
     <li><strong>Elastomer actuator research, UCLA.</strong> C++ firmware for multi-channel PWM driving a 4 kV elastomer actuator, plus MATLAB models validated against measured 8 to 12% strain and 2.3% hysteresis. Presented at the 2025 APS March Meeting; manuscript under peer review.</li>
     <li><strong>Instrument uncertainty budget, Glenair.</strong> Covered 224 instruments against the 4:1 minimum test uncertainty ratio, and held 50:1 across 53 Fluke 87V multimeters.</li>
   </ul>

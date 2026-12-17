@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ExperienceCard from '../components/ExperienceCard.astro';
+import HeroAccents from '../components/HeroAccents.astro';
 import { jobs } from '../data/experience';
 import { site } from '../data/site';
 
@@ -10,11 +11,19 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
 ---
 <Base>
   <!-- Intro -->
-  <section aria-label="About me" class="flex flex-col-reverse gap-6 sm:flex-row sm:items-start">
-    <div class="flex-1">
-      <h1 class="m-0 text-3xl sm:text-4xl font-bold tracking-tight">Hi, I'm Chris.</h1>
-      <p class="mt-1 mb-0 text-lg text-muted dark:text-muted-d">{site.role}</p>
-      <div class="mt-5 space-y-4 text-[17px]">
+  <section aria-label="About me" class="relative isolate grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_auto]">
+    <HeroAccents />
+    <div>
+      <h1 class="m-0">Hi, I'm Chris.</h1>
+      <p class="mt-4 mb-0 text-lg text-muted">[ {site.role} ]</p>
+    </div>
+    {site.photo ? (
+      <img src={site.photo} alt="Christopher Le" width="160" height="160" class="h-36 w-36 rounded-full object-cover md:col-start-2 md:row-span-2 md:row-start-1 md:mt-12 md:h-60 md:w-60" />
+    ) : (
+      <div class="hidden md:col-start-2 md:row-span-2 md:row-start-1 md:mt-12 md:flex h-60 w-60 items-center justify-center rounded-full bg-panel-2 text-3xl font-semibold text-muted" aria-hidden="true">CL</div>
+    )}
+    <div class="md:col-start-1">
+      <div class="measure space-y-4">
         <p>
           I just graduated from UCLA with degrees in physics, applied math, and statistics &amp; data science,
           and I'm working on an M.S. in Analytics at Georgia Tech part-time.
@@ -34,23 +43,18 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
         </p>
       </div>
       <p class="mt-6 mb-0 flex flex-wrap gap-2 text-sm">
-        <a href={`mailto:${site.email}`} class="no-underline rounded-md bg-ink dark:bg-ink-d px-3.5 py-2 font-medium text-paper dark:text-paper-d hover:opacity-90">Email me</a>
+        <a href={`mailto:${site.email}`} class="no-underline rounded-full bg-ink px-3.5 py-2 font-medium text-paper hover:opacity-90">Email me</a>
         {site.links.map((l) => (
-          <a href={l.href} class="no-underline rounded-md border border-line dark:border-line-d px-3.5 py-2 font-medium text-ink dark:text-ink-d hover:bg-panel-2 dark:hover:bg-panel-2-d">{l.label}</a>
+          <a href={l.href} class="no-underline rounded-full border border-line px-3.5 py-2 font-medium text-ink hover:bg-panel-2">{l.label}</a>
         ))}
       </p>
     </div>
-    {site.photo ? (
-      <img src={site.photo} alt="Christopher Le" width="160" height="160" class="h-32 w-32 sm:h-40 sm:w-40 shrink-0 rounded-full object-cover" />
-    ) : (
-      <div class="hidden sm:flex h-32 w-32 sm:h-40 sm:w-40 shrink-0 items-center justify-center rounded-full bg-panel-2 dark:bg-panel-2-d text-3xl font-semibold text-muted dark:text-muted-d" aria-hidden="true">CL</div>
-    )}
   </section>
 
   <!-- Experience -->
-  <section aria-labelledby="exp-h" class="mt-16">
+  <section aria-labelledby="exp-h" class="section-gap">
     <div class="flex items-baseline justify-between gap-4">
-      <h2 id="exp-h" class="m-0 text-2xl font-semibold">Experience</h2>
+      <h2 id="exp-h" class="m-0">Experience</h2>
       <a href="/experience" class="text-sm">Full details</a>
     </div>
     <div class="mt-6 space-y-6">
@@ -59,9 +63,9 @@ const featured = (await getCollection('projects', (p) => p.data.featured)).sort(
   </section>
 
   <!-- Projects -->
-  <section aria-labelledby="proj-h" class="mt-16">
+  <section aria-labelledby="proj-h" class="section-gap">
     <div class="flex items-baseline justify-between gap-4">
-      <h2 id="proj-h" class="m-0 text-2xl font-semibold">Projects</h2>
+      <h2 id="proj-h" class="m-0">Projects</h2>
       <a href="/projects" class="text-sm">All projects</a>
     </div>
     <div class="mt-6 grid gap-4 sm:grid-cols-2">

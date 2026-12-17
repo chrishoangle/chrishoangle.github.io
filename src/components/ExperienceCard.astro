@@ -5,22 +5,22 @@ interface Props { job: Job; detailed?: boolean }
 const { job, detailed = false } = Astro.props;
 const initials = job.company.split(/[\s,]+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 ---
-<article class="flex gap-4">
-  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line dark:border-line-d bg-panel dark:bg-panel-d text-sm font-semibold text-muted dark:text-muted-d" aria-hidden="true">
+<article class="card card-hover flex gap-4 p-5">
+  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line bg-panel text-sm font-semibold text-muted" aria-hidden="true">
     {initials}
   </div>
   <div class="min-w-0 flex-1">
     <div class="flex flex-wrap items-baseline justify-between gap-x-4">
       <h3 class="m-0 text-base font-semibold">{job.company}</h3>
-      <p class="m-0 text-sm text-muted dark:text-muted-d">{job.dates}</p>
+      <p class="m-0 text-sm text-muted">{job.dates}</p>
     </div>
-    <p class="m-0 text-[15px]">{job.role} <span class="text-muted dark:text-muted-d">· {job.location}</span></p>
+    <p class="m-0 text-[15px]">{job.role} <span class="text-muted">· {job.location}</span></p>
     {detailed ? (
-      <ul class="mt-2 mb-0 list-disc space-y-1.5 pl-5 text-[15px]">
+      <ul class="measure mt-2 mb-0 list-disc space-y-1.5 pl-5 text-[15px]">
         {job.bullets.map((b) => <li>{b}</li>)}
       </ul>
     ) : (
-      <p class="mt-1 mb-0 text-[15px] text-muted dark:text-muted-d">{job.outcome}</p>
+      <p class="measure mt-1 mb-0 text-[15px] text-muted">{job.outcome}</p>
     )}
     {job.link && <p class="mt-2 mb-0 text-sm"><a href={job.link.href}>{job.link.label}</a></p>}
     {detailed && job.photos && <PhotoSlides photos={job.photos} label={`${job.company} photos`} />}

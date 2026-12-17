@@ -12,8 +12,8 @@ const sections = [
 ];
 
 const groups = [
-  { kind: 'home', label: 'Lived or worked', dot: 'bg-ink dark:bg-ink-d' },
-  { kind: 'been', label: 'Been', dot: 'bg-accent dark:bg-accent-d' },
+  { kind: 'home', label: 'Lived or worked', dot: 'bg-ink' },
+  { kind: 'been', label: 'Been', dot: 'bg-(--accent)' },
   { kind: 'next', label: 'Want to go', dot: 'border-2 border-[#c2410c]' },
 ] as const;
 
@@ -38,19 +38,19 @@ function hue(s: string) {
 }
 ---
 <Base title="Life" description="Communities at UCLA, places I've traveled, and what I listen to.">
-  <h1 class="m-0 text-3xl font-bold">Life</h1>
-  <p class="mt-2 mb-0 text-muted dark:text-muted-d">The parts of me that aren't on the resume: the communities I was part of at UCLA, where I've traveled, and what I listen to.</p>
+  <h1 class="m-0">Life</h1>
+  <p class="measure mt-3 mb-0 text-muted">The parts of me that aren't on the resume: the communities I was part of at UCLA, where I've traveled, and what I listen to.</p>
 
-  <nav aria-label="On this page" class="sticky top-0 z-10 -mx-5 mt-4 flex flex-wrap gap-2 bg-paper px-5 py-3 text-sm sm:-mx-6 sm:px-6 dark:bg-paper-d">
+  <nav aria-label="On this page" class="sticky top-3 z-10 mt-6 flex w-fit flex-wrap gap-1 rounded-full border border-line bg-(--bar) p-1 text-sm backdrop-blur-sm">
     {sections.map((s) => (
       <a href={`#${s.id}`} data-section={s.id}
-        class="section-pill rounded-full border border-line px-3.5 py-1.5 font-medium text-ink no-underline hover:bg-panel-2 aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-paper dark:border-line-d dark:text-ink-d dark:hover:bg-panel-2-d dark:aria-[current=true]:border-ink-d dark:aria-[current=true]:bg-ink-d dark:aria-[current=true]:text-paper-d">{s.label}</a>
+        class="section-pill rounded-full px-3.5 py-1.5 font-medium text-ink no-underline hover:bg-panel-2 aria-[current=true]:bg-ink aria-[current=true]:text-paper">{s.label}</a>
     ))}
   </nav>
 
-  <section id="community" class="mt-6 scroll-mt-20">
-    <h2 class="m-0 text-2xl font-semibold">Community</h2>
-    <p class="mt-2 mb-0 text-muted dark:text-muted-d">{totals.roles} roles across {totals.orgs} organizations at UCLA, {totals.from} to {totals.to}.</p>
+  <section id="community" class="mt-10 scroll-mt-20">
+    <h2 class="m-0">Community</h2>
+    <p class="measure mt-3 mb-0 text-muted">{totals.roles} roles across {totals.orgs} organizations at UCLA, {totals.from} to {totals.to}.</p>
     {community.map((c) => (
       <div class="mt-8">
         <h3 class="m-0 text-lg font-semibold">{c.name}</h3>
@@ -61,17 +61,17 @@ function hue(s: string) {
     ))}
   </section>
 
-  <section id="travel" class="mt-16 scroll-mt-20">
-    <h2 class="m-0 text-2xl font-semibold">Travel</h2>
-    <p class="mt-2 mb-0 text-muted dark:text-muted-d">I like traveling solo and finding the local spots. Drag the globe to spin it, or click a place to fly there.</p>
+  <section id="travel" class="section-gap scroll-mt-20">
+    <h2 class="m-0">Travel</h2>
+    <p class="measure mt-3 mb-0 text-muted">I like traveling solo and finding the local spots. Drag the globe to spin it, or click a place to fly there.</p>
 
     <div class="mt-8 grid gap-8 md:grid-cols-[minmax(0,1fr)_13rem] md:items-start">
       <div class="relative mx-auto w-full max-w-[420px]">
         <canvas id="globe" class="block w-full aspect-square cursor-grab active:cursor-grabbing" role="img"
           aria-label="Interactive globe showing the places listed on this page" style="touch-action: pan-y;"></canvas>
-        <p id="globe-tip" class="pointer-events-none absolute left-1/2 top-2 m-0 -translate-x-1/2 rounded-md bg-ink dark:bg-ink-d px-2 py-1 text-xs text-paper dark:text-paper-d opacity-0 transition-opacity" aria-hidden="true"></p>
+        <p id="globe-tip" class="pointer-events-none absolute left-1/2 top-2 m-0 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs text-paper opacity-0 transition-opacity" aria-hidden="true"></p>
         <p class="mt-3 mb-0 text-center">
-          <button id="globe-pause" type="button" class="min-h-[36px] rounded-md border border-line dark:border-line-d px-3 text-sm hover:bg-panel-2 dark:hover:bg-panel-2-d">Pause</button>
+          <button id="globe-pause" type="button" class="min-h-[36px] rounded-md border border-line px-3 text-sm hover:bg-panel-2">Pause</button>
         </p>
       </div>
       <div class="text-[15px]">
@@ -79,19 +79,19 @@ function hue(s: string) {
           const list = places.filter((p) => p.kind === g.kind);
           return list.length > 0 && (
             <div class="mb-6">
-              <h3 class="m-0 flex items-center gap-2 text-sm font-semibold text-muted dark:text-muted-d">
+              <h3 class="m-0 flex items-center gap-2 text-sm font-semibold text-muted">
                 <span class:list={['inline-block h-2.5 w-2.5 rounded-full', g.dot]} aria-hidden="true"></span>{g.label}
               </h3>
               <ul class="mt-2 mb-0 list-none space-y-1.5 p-0">
                 {g.kind === 'been' ? [...visited].map(([country, cities]) => (
                   <li>
                     {cities.map((p, i) => <>{i > 0 && ', '}<button type="button" class="place-btn text-left font-medium underline decoration-dotted underline-offset-2 hover:decoration-solid" data-lat={p.lat} data-lon={p.lon} data-name={p.name}>{p.name}</button></>)}
-                    {cities[0].name !== country && <span class="text-muted dark:text-muted-d"> · {country}</span>}
+                    {cities[0].name !== country && <span class="text-muted"> · {country}</span>}
                   </li>
                 )) : list.map((p) => (
                   <li>
                     <button type="button" class="place-btn text-left font-medium underline decoration-dotted underline-offset-2 hover:decoration-solid" data-lat={p.lat} data-lon={p.lon} data-name={p.name}>{p.name}</button>
-                    <span class="text-muted dark:text-muted-d"> · {p.note ?? p.region}</span>
+                    <span class="text-muted"> · {p.note ?? p.region}</span>
                   </li>
                 ))}
               </ul>
@@ -102,9 +102,9 @@ function hue(s: string) {
     </div>
   </section>
 
-  <section id="music" class="mt-16 scroll-mt-20">
-    <h2 class="m-0 text-2xl font-semibold">Music</h2>
-    <p class="mt-2 mb-0 text-muted dark:text-muted-d">{blurb}</p>
+  <section id="music" class="section-gap scroll-mt-20">
+    <h2 class="m-0">Music</h2>
+    <p class="measure mt-3 mb-0 text-muted">{blurb}</p>
 
     {records.length === 0 && <p class="mt-8 mb-0">This list is coming soon.</p>}
 
@@ -112,19 +112,19 @@ function hue(s: string) {
       const list = records.filter((r) => r.tier === t.key);
       return list.length > 0 && (
         <section class="mt-10">
-          <h3 class="m-0 text-xl font-semibold">{t.label}</h3>
+          <h3 class="m-0 text-lg font-semibold">{t.label}</h3>
           <ul class="mt-4 mb-0 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-3 md:grid-cols-4">
             {list.map((r) => {
               const h = hue(r.title + r.artist);
               const Tag = r.link ? 'a' : 'div';
               return (
                 <li>
-                  <Tag href={r.link} class="group block no-underline text-ink dark:text-ink-d">
-                    <div class="aspect-square rounded-lg transition-transform duration-150 group-hover:-translate-y-0.5"
+                  <Tag href={r.link} class="group block no-underline text-ink">
+                    <div class="aspect-square rounded-lg motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:-translate-y-0.5"
                       style={`background: linear-gradient(135deg, hsl(${h} 55% 60%), hsl(${(h + 60) % 360} 55% 38%));`}></div>
                     <p class="mt-2 mb-0 text-sm font-semibold leading-snug">{r.title}</p>
-                    <p class="m-0 text-sm text-muted dark:text-muted-d">{r.artist}{r.year ? ` · ${r.year}` : ''}</p>
-                    {r.note && <p class="mt-1 mb-0 text-xs text-muted dark:text-muted-d">{r.note}</p>}
+                    <p class="m-0 text-sm text-muted">{r.artist}{r.year ? ` · ${r.year}` : ''}</p>
+                    {r.note && <p class="mt-1 mb-0 text-xs text-muted">{r.note}</p>}
                   </Tag>
                 </li>
               );

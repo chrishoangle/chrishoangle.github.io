@@ -33,6 +33,9 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@800&display=swap" />
     <!-- Light by default; dark only if the visitor turned it on. -->
     <script is:inline>
       try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
@@ -40,12 +43,12 @@ const year = new Date().getFullYear();
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">Skip to content</a>
-    <div class="mx-auto max-w-3xl px-5 sm:px-6">
-      <header class="pt-8 pb-6">
+    <div class="wrap flex-1">
+      <header class="pt-8 pb-10 md:pb-16">
         <div class="flex items-center justify-between gap-4">
-          <a href="/" class="text-lg font-semibold no-underline text-ink dark:text-ink-d">{site.name}</a>
+          <a href="/" class="font-wordmark text-[1.75rem] leading-tight font-semibold no-underline text-ink">{site.name}</a>
           <button id="theme-toggle" type="button" aria-label="Switch between light and dark mode"
-            class="min-h-[36px] rounded-md px-2.5 text-sm text-muted dark:text-muted-d hover:bg-panel-2 dark:hover:bg-panel-2-d">
+            class="min-h-[36px] rounded-md px-2.5 text-sm text-muted hover:text-ink hover:bg-panel-2">
             <span class="dark:hidden">Dark mode</span><span class="hidden dark:inline">Light mode</span>
           </button>
         </div>
@@ -55,25 +58,28 @@ const year = new Date().getFullYear();
               class:list={[
                 'no-underline rounded-md px-2 py-1.5',
                 isActive(n.href)
-                  ? 'bg-panel-2 dark:bg-panel-2-d text-ink dark:text-ink-d font-medium'
-                  : 'text-muted dark:text-muted-d hover:text-ink dark:hover:text-ink-d hover:bg-panel-2 dark:hover:bg-panel-2-d',
+                  ? 'bg-panel-2 text-ink font-medium'
+                  : 'text-muted hover:text-ink hover:bg-panel-2',
               ]}>{n.label}</a>
           ))}
         </nav>
       </header>
 
       <main id="main">
+        {path !== '/' && <p class="mt-0 mb-5 text-sm"><a href="/" class="inline-block py-1">← back home</a></p>}
         <slot />
       </main>
+    </div>
 
-      <footer class="mt-20 border-t border-line dark:border-line-d py-8 text-sm text-muted dark:text-muted-d">
+    <footer class="floor mt-[136px] text-sm">
+      <div class="wrap py-10">
         <p class="m-0">
           <a href={`mailto:${site.email}`}>{site.email}</a>
           {site.links.map((l) => (<><span aria-hidden="true"> · </span><a href={l.href}>{l.label}</a></>))}
         </p>
         <p class="mt-2 mb-0">© {year} {site.name}</p>
-      </footer>
-    </div>
+      </div>
+    </footer>
 
     <script is:inline>
       document.getElementById('theme-toggle')?.addEventListener('click', () => {

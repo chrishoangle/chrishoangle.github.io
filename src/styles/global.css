@@ -3,47 +3,160 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* Palette. Dark mode changes these variables and nothing else. */
+:root {
+  --sky-top: #9DBBE3;
+  --sky-mid: #CFDDF0;
+  --sky-low: #EEF3FA;
+  --paper: #F8FAFD;
+  --ink: #14181F;
+  --ink-muted: #4A5363;
+  --accent: #2F5DA8;
+  --floor: #2A2E35;
+  --floor-ink: #E9EDF3;
+  --panel: rgba(255, 255, 255, 0.55);
+  --line: rgba(20, 24, 31, 0.14);
+
+  /* The gradient stays put while the page scrolls, so any text can end up over --sky-top, where
+     --ink-muted and --accent fall below WCAG AA. Text outside a card uses these darker versions. */
+  --ink-muted-on-sky: #3F4756;
+  --accent-on-sky: #1F4480;
+
+  --panel-solid: #E6EEF8;               /* cards, where backdrop-filter isn't supported */
+  --bar: rgba(248, 250, 253, 0.9);      /* sticky section links */
+  --tint: rgba(47, 93, 168, 0.1);       /* hover states, inline code, photo backdrops */
+  --line-strong: rgba(20, 24, 31, 0.3);
+  --shadow: 0 8px 24px rgba(20, 40, 80, 0.08);
+  --globe-ocean: #E3ECF8;
+  --globe-land: #A9BFDD;
+  --globe-grid: rgba(20, 24, 31, 0.07);
+}
+html.dark {
+  --sky-top: #0E1A2E;
+  --sky-mid: #142338;
+  --sky-low: #0F1A2A;
+  --paper: #0B111B;
+  --ink: #EEF2F8;
+  --ink-muted: #A9B4C6;
+  --accent: #8FB4F0;
+  --floor: #05080D;
+  --floor-ink: #E9EDF3;
+  --panel: rgba(255, 255, 255, 0.06);
+  --line: rgba(238, 242, 248, 0.16);
+
+  --ink-muted-on-sky: #A9B4C6;
+  --accent-on-sky: #8FB4F0;
+
+  --panel-solid: #1B2A40;
+  --bar: rgba(20, 35, 56, 0.92);
+  --tint: rgba(143, 180, 240, 0.14);
+  --line-strong: rgba(238, 242, 248, 0.34);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --globe-ocean: #182A44;
+  --globe-land: #3A5580;
+  --globe-grid: rgba(255, 255, 255, 0.07);
+}
+:root { --text-muted: var(--ink-muted-on-sky); --text-link: var(--accent-on-sky); }
+.card { --text-muted: var(--ink-muted); --text-link: var(--accent); }
+
+@theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark: "Cormorant Garamond", Georgia, serif;
 
-  --color-paper: #fbfaf7;
-  --color-panel: #ffffff;
-  --color-panel-2: #f3f2ee;
-  --color-ink: #16181d;
-  --color-muted: #5b616b;
-  --color-line: #e3e1db;
-  --color-accent: #1f5fbf;
-
-  --color-paper-d: #111317;
-  --color-panel-d: #181b21;
-  --color-panel-2-d: #20242b;
-  --color-ink-d: #eceef1;
-  --color-muted-d: #a2a9b4;
-  --color-line-d: #2c313a;
-  --color-accent-d: #8ab4ff;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--text-link);
 }
 
 @layer base {
-  html { color-scheme: light; }
+  html { color-scheme: light; background: var(--paper); }
   html.dark { color-scheme: dark; }
   body {
-    @apply bg-paper text-ink font-sans antialiased dark:bg-paper-d dark:text-ink-d;
-    font-size: 16px;
+    @apply text-ink font-sans antialiased;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-size: 1rem;
     line-height: 1.65;
   }
-  a { @apply text-accent underline decoration-1 underline-offset-2 hover:decoration-2 dark:text-accent-d; }
+  /* A fixed layer instead of background-attachment: fixed, which breaks on iOS Safari. The lvh
+     height keeps the gradient still when a phone's address bar slides away. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100lvh;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 35%, var(--sky-low) 65%, var(--paper) 100%);
+  }
+  a { @apply text-accent underline decoration-1 underline-offset-2 hover:decoration-2; }
   :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
   h1, h2, h3 { line-height: 1.25; }
+  h1, h2 { @apply font-display; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.08; }
+  h2 { font-size: clamp(1.5rem, 3vw, 1.75rem); }
 }
 
+@layer components {
+  .wrap { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: 1.25rem; }
+  .section-gap { margin-top: 56px; }
+  .measure { max-width: 68ch; }
+
+  .card {
+    background: var(--panel-solid);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  @supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .card { background: var(--panel); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  }
+  .card-hover:hover { border-color: var(--line-strong); }
+
+  .floor { position: relative; background: var(--floor); color: var(--floor-ink); }
+  .floor::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100%;
+    height: 40px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--floor));
+  }
+  .floor a { color: var(--floor-ink); }
+
+  .accent-art { display: none; position: absolute; overflow: visible; z-index: -1; pointer-events: none; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (min-width: 480px) { .accent-art { display: block; } }
+  @media (min-width: 768px) {
+    .wrap { padding-inline: 1.5rem; }
+    .section-gap { margin-top: 96px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-hover { transition: transform 150ms ease, border-color 150ms ease; }
+    .card-hover:hover { transform: translateY(-2px); }
+    .accent-art { animation: drift 9s ease-in-out infinite alternate; }
+    .accent-art:nth-of-type(2) { animation-duration: 11s; animation-delay: -4s; }
+    .accent-art:nth-of-type(3) { animation-duration: 13s; animation-delay: -7s; }
+  }
+}
+@keyframes drift { from { transform: translateY(-4px); } to { transform: translateY(6px); } }
+
 /* Long-form text on project pages */
-.prose-case h2 { @apply text-xl font-semibold mt-10 mb-3; }
+.prose-case h2 { @apply mt-14 mb-3; }
 .prose-case p { @apply my-3; }
 .prose-case ul { @apply my-3 list-disc pl-5 space-y-1.5; }
 .prose-case ol { @apply my-3 list-decimal pl-5 space-y-1.5; }
 .prose-case strong { @apply font-semibold; }
-.prose-case code { @apply text-[0.9em] bg-panel-2 dark:bg-panel-2-d px-1 py-0.5 rounded; }
+.prose-case code { @apply text-[0.9em] bg-panel-2 px-1 py-0.5 rounded; }
 .prose-case table { @apply w-full my-4 text-sm border-collapse; }
-.prose-case th { @apply text-left font-semibold text-muted dark:text-muted-d border-b border-line dark:border-line-d py-2 pr-3; }
-.prose-case td { @apply border-b border-line dark:border-line-d py-2 pr-3 align-top; }
-.prose-case blockquote { @apply border-l-2 border-line dark:border-line-d pl-4 my-4 text-muted dark:text-muted-d; }
+.prose-case th { @apply text-left font-semibold text-muted border-b border-line py-2 pr-3; }
+.prose-case td { @apply border-b border-line py-2 pr-3 align-top; }
+.prose-case blockquote { @apply border-l-2 border-line pl-4 my-4 text-muted; }
