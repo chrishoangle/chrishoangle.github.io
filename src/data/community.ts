@@ -37,8 +37,8 @@ const data: Category[] = [
           {
             title: 'Main Actor', dates: 'October 2025 to April 2026', start: '2025-10',
             photos: [
-              { src: '/photos/tcn/curtain-call.webp', width: 1500, height: 1072, caption: 'Curtain call', alt: 'Cast and crew clapping on stage at the end of the show, several wearing blue Class of 2026 sashes' },
-              { src: '/photos/tcn/after-the-show.webp', width: 1500, height: 1135, caption: 'With friends and family after the show', alt: 'Large group on the steps outside the theater at night around a person in a 2026 sash holding bouquets of flowers' },
+              { src: '/photos/tcn/curtain-call.webp', width: 1600, height: 1200, caption: 'Curtain call', alt: 'Cast and crew clapping on stage at the end of the show, several wearing blue Class of 2026 sashes' },
+              { src: '/photos/tcn/after-the-show.webp', width: 1600, height: 1200, caption: 'With friends and family after the show', alt: 'Large group on the steps outside the theater at night around a person in a 2026 sash holding bouquets of flowers' },
               { src: '/photos/tcn/alone-on-bench.webp', width: 768, height: 510, caption: 'Alone under the lamppost', alt: 'An actor sitting alone on a bench with head in hands under a lamppost against a blue and purple backdrop' },
               { src: '/photos/tcn/friends-on-stage.webp', width: 1500, height: 1002, caption: 'Three friends mid-scene', alt: 'Three actors in casual clothes standing in front of a blue-lit backdrop' },
               { src: '/photos/tcn/red-table.webp', width: 1500, height: 1002, caption: 'A tense talk over the red table', alt: 'An actor in a gray hoodie facing an actor in a red sweater and scarf across a red-covered table' },
