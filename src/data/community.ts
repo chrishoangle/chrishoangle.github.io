@@ -156,7 +156,18 @@ const data: Category[] = [
               { src: '/photos/stew/coordinators.webp', width: 1000, height: 1500, caption: 'Coordinator photo shoot', alt: 'Two people posing on a parking structure rooftop at night' },
             ],
           },
-          { title: 'Tour Coordinator', dates: 'March to May 2025', start: '2025-03' },
+          {
+            title: 'Tour Coordinator', dates: 'March to May 2025', start: '2025-03',
+            photos: [
+              { src: '/photos/stew/2025-tour-facilitators.webp', width: 1500, height: 1125, caption: 'STEW 2025 tour facilitators', alt: 'Group in brown STEW shirts and lanyards posing on a lawn below the brick towers of Royce Hall' },
+              { src: '/photos/stew/2025-coordinators.webp', width: 1500, height: 1000, caption: 'STEW 2025 coordinator staff', alt: 'Coordinators dressed in pink, white and brown standing in rows on outdoor steps' },
+              { src: '/photos/stew/2025-everyone.webp', width: 1500, height: 845, caption: 'Everyone at STEW 2025', alt: 'Very large group in brown and pink STEW shirts sitting on brick steps with handmade video game themed posters' },
+              { src: '/photos/stew/2025-group-activity.webp', width: 1500, height: 1000, caption: 'Group activity', alt: 'Students and staff in STEW shirts gathered around a handwritten poster held up by two people' },
+              { src: '/photos/stew/2025-trio.webp', width: 1500, height: 999, caption: 'At the family heads reveal', alt: 'Three people in brown STEW shirts posing together, one holding a camera, beside a slide reading family heads' },
+              { src: '/photos/stew/2025-duo.webp', width: 1500, height: 997, caption: 'Between events', alt: 'Two people in brown STEW 2025 shirts smiling with arms around each other' },
+            ],
+          },
+          { title: 'Tour Facilitator', dates: 'March to May 2024', start: '2024-03' },
         ],
       },
       {
@@ -199,13 +210,6 @@ const data: Category[] = [
           },
           { title: 'Tour Facilitator', dates: 'September to November 2024', start: '2024-09' },
           { title: 'Tour Facilitator', dates: 'September to November 2023', start: '2023-09' },
-        ],
-      },
-      {
-        name: 'Southeast Asian Transfer Enrichment Day',
-        blurb: '', // TODO(Chris): one line on what this is
-        roles: [
-          { title: 'Tour Facilitator', dates: 'March to May 2024', start: '2024-03' },
         ],
       },
     ],
