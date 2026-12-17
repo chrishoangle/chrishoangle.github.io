@@ -208,8 +208,22 @@ const data: Category[] = [
               { src: '/photos/hsc/coordinator-portrait.webp', width: 1500, height: 1000, caption: 'Tour coordinator portrait', alt: 'Portrait of a person in a green Lake Tahoe T-shirt standing in front of a hedge' },
             ],
           },
-          { title: 'Tour Facilitator', dates: 'September to November 2024', start: '2024-09' },
-          { title: 'Tour Facilitator', dates: 'September to November 2023', start: '2023-09' },
+          {
+            title: 'Tour Facilitator', dates: 'September to November 2024', start: '2024-09',
+            photos: [
+              { src: '/photos/hsc/2024-tour-practice.webp', width: 1125, height: 1500, caption: 'On the lawn with the tour group', alt: 'Two lines of people in purple and navy High School Conference shirts facing each other and pointing across a lawn beside a UCLA Go Bruins banner' },
+              { src: '/photos/hsc/2024-family.webp', width: 1500, height: 1125, caption: 'My HSC family', alt: 'Students and staff in purple and navy High School Conference shirts smiling from both sides of a long dining table covered in food' },
+              { src: '/photos/hsc/2024-royce-hall.webp', width: 1125, height: 1500, caption: 'Tour facilitators at Royce Hall', alt: 'Selfie of three tour facilitators in navy shirts in front of Royce Hall, one making a peace sign' },
+              { src: '/photos/hsc/2024-costco.webp', width: 1125, height: 1500, caption: 'Helping the food coordinators, Anabelle Pham and Briana Nguyen, buy food at Costco', alt: 'Open car trunk at night packed with croissants, oranges, bagels, bottled water and coffee' },
+            ],
+          },
+          {
+            title: 'Tour Facilitator', dates: 'September to November 2023', start: '2023-09',
+            photos: [
+              { src: '/photos/hsc/2023-family.webp', width: 1500, height: 1125, caption: 'My HSC family', alt: 'Large group in blue High School Conference shirts posing with a hand-drawn Dazsealing Seamiley Seahorses poster in front of a screen reading Thank you' },
+              { src: '/photos/hsc/2023-tour.webp', width: 960, height: 720, caption: 'Leading a tour at Royce Hall with Brandon Nguyen', alt: 'Students in blue shirts standing in two lines on a sunny lawn while a tour leader in a dark shirt walks between them' },
+            ],
+          },
         ],
       },
     ],
