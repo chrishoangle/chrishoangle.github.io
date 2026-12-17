@@ -50,7 +50,7 @@ export const jobs: Job[] = [
     company: 'Glenair',
     role: 'Test Engineer Intern',
     dates: 'June to August 2024',
-    location: 'Los Angeles, CA',
+    location: 'Glendale, CA',
     outcome: 'Built an uncertainty budget covering 224 instruments against the 4:1 minimum test uncertainty ratio.',
     bullets: [
       'Verified DC voltage accuracy across 53 Fluke 87V multimeters and 51 test points against a Fluke 5560A reference, achieving a 50:1 test uncertainty ratio for every measurement.',

@@ -17,6 +17,13 @@ const groups = [
   { kind: 'next', label: 'Want to go', dot: 'border-2 border-[#c2410c]' },
 ] as const;
 
+// Visited places, grouped by country in the order they first appear.
+const visited = new Map<string, typeof places>();
+for (const p of places.filter((p) => p.kind === 'been')) {
+  const country = p.region.split(', ').pop()!;
+  visited.set(country, [...(visited.get(country) ?? []), p]);
+}
+
 const tiers = [
   { key: 'repeat', label: 'On repeat' },
   { key: 'alltime', label: 'All-time favorites' },
@@ -76,7 +83,12 @@ function hue(s: string) {
                 <span class:list={['inline-block h-2.5 w-2.5 rounded-full', g.dot]} aria-hidden="true"></span>{g.label}
               </h3>
               <ul class="mt-2 mb-0 list-none space-y-1.5 p-0">
-                {list.map((p) => (
+                {g.kind === 'been' ? [...visited].map(([country, cities]) => (
+                  <li>
+                    {cities.map((p, i) => <>{i > 0 && ', '}<button type="button" class="place-btn text-left font-medium underline decoration-dotted underline-offset-2 hover:decoration-solid" data-lat={p.lat} data-lon={p.lon} data-name={p.name}>{p.name}</button></>)}
+                    {cities[0].name !== country && <span class="text-muted dark:text-muted-d"> · {country}</span>}
+                  </li>
+                )) : list.map((p) => (
                   <li>
                     <button type="button" class="place-btn text-left font-medium underline decoration-dotted underline-offset-2 hover:decoration-solid" data-lat={p.lat} data-lon={p.lon} data-name={p.name}>{p.name}</button>
                     <span class="text-muted dark:text-muted-d"> · {p.note ?? p.region}</span>

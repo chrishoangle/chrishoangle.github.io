@@ -120,6 +120,9 @@ export function initGlobe() {
       let tx = -lon; while (tx - rotation[0] > 180) tx -= 360; while (tx - rotation[0] < -180) tx += 360;
       target = [tx, -lat];
       tip.textContent = b.dataset.name || ''; tip.style.opacity = '1';
+      // On small screens the list sits below the globe, so bring the globe back into view.
+      const r = canvas.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) canvas.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
     });
   });
 
