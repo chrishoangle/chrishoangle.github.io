@@ -218,6 +218,8 @@ const data: Category[] = [
               { src: '/photos/hsc/piggyback.webp', width: 1500, height: 1000, caption: 'Piggyback ride', alt: 'Two people in green shirts laughing with their palms up, one riding on the back of the other in front of a hedge' },
               { src: '/photos/hsc/tour-facilitators.webp', width: 1500, height: 1000, caption: 'Tour facilitators', alt: 'Ten tour facilitators in blue and white posing on a sunny lawn' },
               { src: '/photos/hsc/coordinator-portrait.webp', width: 1500, height: 1000, caption: 'Tour coordinator portrait', alt: 'Portrait of a person in a green Lake Tahoe T-shirt standing in front of a hedge' },
+              { src: '/photos/hsc/2025-family.webp', width: 1500, height: 1125, caption: 'My HSC family, when I was an uncle', alt: 'Eleven people in pastel High School Conference shirts and name tags posing with a hand-drawn Seacooby Doo poster in front of a blue curtain' },
+              { src: '/photos/hsc/2025-family-thinking.webp', width: 1125, height: 1500, caption: 'Our best Seacooby Doo detective poses', alt: 'The same family group holding the Seacooby Doo poster, each with a finger to their chin in a thinking pose' },
             ],
           },
           {
