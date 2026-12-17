@@ -11,9 +11,8 @@ const btn = 'min-h-[36px] rounded-md border border-line dark:border-line-d px-3 
     {photos.map((p) => (
       <li class="w-full shrink-0 snap-center">
         <figure class="m-0">
-          {/* Wide images are presentation slides, so fill around them with white. */}
-          <div class:list={['relative aspect-[3/2] overflow-hidden', p.width / p.height > 1.6 ? 'bg-white' : 'bg-panel-2 dark:bg-panel-2-d']}>
-            {p.width / p.height < 1.45 && (
+          <div class:list={['relative aspect-[3/2] overflow-hidden', p.slide ? 'bg-white' : 'bg-panel-2 dark:bg-panel-2-d']}>
+            {!p.slide && Math.abs(p.width / p.height - 1.5) > 0.05 && (
               <img src={p.src} alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
             )}
             <img src={p.src} alt={p.alt} width={p.width} height={p.height} loading="lazy" class="relative h-full w-full object-contain" />

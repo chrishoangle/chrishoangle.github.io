@@ -6,6 +6,7 @@ export interface Photo {
   caption: string;
   width: number;
   height: number;
+  slide?: boolean; // a presentation slide: filled around with white instead of a blur
 }
 export interface Role {
   title: string;
@@ -171,7 +172,16 @@ const data: Category[] = [
               { src: '/photos/sew/tour-day.webp', width: 1125, height: 1500, caption: 'Tour day', alt: 'Large group in pink shirts holding rubber chickens on a sunny UCLA lawn, with brick towers behind them' },
             ],
           },
-          { title: 'Tour Facilitator', dates: 'February to April 2025', start: '2025-02' },
+          {
+            title: 'Tour Facilitator', dates: 'February to April 2025', start: '2025-02',
+            photos: [
+              { src: '/photos/sew/2025-event-group.webp', width: 1500, height: 1125, caption: 'With the group at SEW 2025', alt: 'Eleven people in blue and white event shirts and lanyards posing together in a ballroom' },
+              { src: '/photos/sew/2025-tour-team.webp', width: 1500, height: 844, caption: 'SEW 2025 tour team', alt: 'Large group dressed in pink posing in rows on a sunny lawn' },
+              { src: '/photos/sew/2025-pose.webp', width: 1500, height: 844, caption: 'Striking a pose', alt: 'Four people forming a shape together on a tree-lined walkway, one sitting on another person and saluting' },
+              { src: '/photos/sew/2025-portrait.webp', width: 1500, height: 844, caption: 'Tour facilitator portrait', alt: 'Portrait of a person in a pink and purple Germany soccer jersey on a tree-lined walkway' },
+              { src: '/photos/sew/2025-leading-tour.webp', width: 1500, height: 1000, caption: 'Leading a campus tour', alt: 'A person in an SEW 2025 lanyard talking to a tour group in front of a Welcome to UCLA, Go Bruins banner' },
+            ],
+          },
         ],
       },
       {

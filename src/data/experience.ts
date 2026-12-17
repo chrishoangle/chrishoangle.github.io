@@ -73,8 +73,8 @@ export const jobs: Job[] = [
     ],
     photos: [
       { src: '/photos/space-lab/aps-poster.webp', width: 1600, height: 1177, caption: 'Presenting our poster at the 2025 APS March Meeting', alt: 'Christopher Le in a suit standing beside a research poster titled Temporal 3D Mapping of Deforming Translucent Surfaces' },
-      { src: '/photos/space-lab/xy-stage.webp', width: 1600, height: 899, caption: 'XY stage and laser scanner: assembled cage and 3D-printed laser brackets', alt: 'Slide showing a 600 by 600 by 400 aluminum-frame cage on a lab bench and two orange 3D-printed brackets. Text: assembled cage; designed and printed 3 versions of brackets for laser' },
-      { src: '/photos/space-lab/power-controller.webp', width: 1600, height: 897, caption: 'Power controller: output terminals, printed base board, soldered sockets and resistors', alt: 'Slide showing an enclosure with two circuit boards on orange 3D-printed base boards and a row of ten red and black output terminals. Text: added output terminals; redesigned and printed base board; soldered sockets and resistors' },
+      { src: '/photos/space-lab/xy-stage.webp', slide: true, width: 1600, height: 899, caption: 'XY stage and laser scanner: assembled cage and 3D-printed laser brackets', alt: 'Slide showing a 600 by 600 by 400 aluminum-frame cage on a lab bench and two orange 3D-printed brackets. Text: assembled cage; designed and printed 3 versions of brackets for laser' },
+      { src: '/photos/space-lab/power-controller.webp', slide: true, width: 1600, height: 897, caption: 'Power controller: output terminals, printed base board, soldered sockets and resistors', alt: 'Slide showing an enclosure with two circuit boards on orange 3D-printed base boards and a row of ten red and black output terminals. Text: added output terminals; redesigned and printed base board; soldered sockets and resistors' },
     ],
   },
 ];
